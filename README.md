@@ -19,20 +19,23 @@
 ## 📊 Overall Progress Dashboard
 
 <!-- PROGRESS-START -->
-### 🎯 Bootcamp Completion: `0/22` Classes (`0%`)
-`░░░░░░░░░░░░░░░░░░░░░░` ![Overall Progress](https://geps.dev/progress/0)
+<!-- PROGRESS-START -->
+### 🚀 Bootcamp Journey
 
-| Phase | Module Focus | Progress Bar | Completed | Status |
-| :--- | :--- | :---: | :---: | :---: |
-| **Phase 1** | Foundations, Linux & Networking | ![P1](https://geps.dev/progress/0) | `0 / 5` | 🟡 Pending |
-| **Phase 2** | Git, CI/CD & Docker Containers | ![P2](https://geps.dev/progress/0) | `0 / 5` | 🟡 Pending |
-| **Phase 3** | Kubernetes & CKA Preparation | ![P3](https://geps.dev/progress/0) | `0 / 4` | 🟡 Pending |
-| **Phase 4** | Terraform IaC & Ansible | ![P4](https://geps.dev/progress/0) | `0 / 3` | 🟡 Pending |
-| **Phase 5** | Multi-Cloud, Observability & AIOps | ![P5](https://geps.dev/progress/0) | `0 / 5` | 🟡 Pending |
+![Classes](https://img.shields.io/badge/Classes-0%20%2F%2022-0A66C2?style=for-the-badge)
+![Complete](https://img.shields.io/badge/Complete-0%25-lightgrey?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Not%20Started-yellow?style=for-the-badge)
 
-> 🕒 **Last Updated:** Not started yet
+```text
+OVERALL   [░░░░░░░░░░░░░░░░░░░░]   0%   0/22
+
+P1 🐧 Linux & Networking      [░░░░░░░░░░]   0%   0/5
+P2 🐳 Git, CI/CD & Docker     [░░░░░░░░░░]   0%   0/5
+P3 ☸️  Kubernetes & CKA        [░░░░░░░░░░]   0%   0/4
+P4 🏗️  Terraform & Ansible     [░░░░░░░░░░]   0%   0/3
+P5 ☁️  Cloud, Observability    [░░░░░░░░░░]   0%   0/5
+```
 <!-- PROGRESS-END -->
-
 ---
 
 ## 🗂️ Class-Wise Curriculum & Notes Index
