@@ -1,2 +1,72 @@
-# devops-cloud-engineering-notes
-Hands-on DevOps &amp; Cloud Engineering learning notes, scripts, Kubernetes manifests, and Terraform labs.
+# 🚀 DevOps & Cloud Engineering — Class-Wise Learning Notes & Labs
+
+> 📚 **Program:** Bootcamp: DevOps & Cloud Engineering (bongoDev)  
+> 👨‍💻 **Author:** [Rashedul Alam](https://github.com/rashedmojammel)  
+> 🎯 **Objective:** Documenting class-by-class hands-on labs, Linux/Shell scripts, CI/CD pipelines, Dockerfiles, Kubernetes manifests, Terraform IaC, and AIOps troubleshooting logs.
+
+---
+
+## 📊 Overall Progress Tracker
+
+* **Phase 1:** Linux, Scripting & Networking (`0/5` Classes Completed)
+* **Phase 2:** Git, CI/CD & Containers (`0/5` Classes Completed)
+* **Phase 3:** Kubernetes & CKA Prep (`0/4` Classes Completed)
+* **Phase 4:** Terraform & Ansible IaC (`0/3` Classes Completed)
+* **Phase 5:** Multi-Cloud, Monitoring & AIOps (`0/5` Classes Completed)
+
+---
+
+## 🗂️ Class-Wise Curriculum & Notes Index
+
+### Phase 1: Foundations, Linux, Scripting & Networking
+- [ ] **Class 01:** Linux Basics, File System Hierarchy & Essential CLI — [`Notes`](./01-linux-and-shell-scripting/class-01-linux-basics-filesystem.md)
+- [ ] **Class 02:** File Permissions, User Management & Process Monitoring — [`Notes`](./01-linux-and-shell-scripting/class-02-permissions-users-process.md)
+- [ ] **Class 03:** Bash Shell Scripting & Automation — [`Notes`](./01-linux-and-shell-scripting/class-03-bash-scripting-part1.md) | [`Scripts`](./01-linux-and-shell-scripting/scripts/)
+- [ ] **Class 04:** IP Addressing, Subnetting, DNS & Routing — [`Notes`](./02-networking-and-security/class-04-ip-subnetting-dns.md)
+- [ ] **Class 05:** HTTP/HTTPS, SSH Hardening & Linux Firewalls — [`Notes`](./02-networking-and-security/class-05-http-ssh-firewalls.md)
+
+### Phase 2: Version Control, CI/CD & Containerization
+- [ ] **Class 06:** Git Advanced Branching & Collaboration Workflows — [`Notes`](./03-git-and-cicd/class-06-git-branching-workflows.md)
+- [ ] **Class 07:** CI/CD Pipelines with GitHub Actions & Jenkins — [`Notes`](./03-git-and-cicd/class-07-github-actions-cicd.md) | [`Workflows`](./03-git-and-cicd/workflows/)
+- [ ] **Class 08:** Docker Architecture, Images & Container CLI — [`Notes`](./04-docker-and-containers/class-08-docker-architecture-cli.md)
+- [ ] **Class 09:** Writing Optimized & Multi-Stage Dockerfiles — [`Notes`](./04-docker-and-containers/class-09-dockerfile-multistage.md) | [`Labs`](./04-docker-and-containers/labs/)
+- [ ] **Class 10:** Multi-Container Apps with Docker Compose & Networking — [`Notes`](./04-docker-and-containers/class-10-docker-compose-networking.md)
+
+### Phase 3: Kubernetes & CKA Preparation
+- [ ] **Class 11:** Kubernetes Architecture, Control Plane & Pods — [`Notes`](./05-kubernetes-and-cka-prep/class-11-k8s-architecture-pods.md)
+- [ ] **Class 12:** Deployments, ReplicaSets & Services (ClusterIP, NodePort, LB) — [`Notes`](./05-kubernetes-and-cka-prep/class-12-deployments-services.md)
+- [ ] **Class 13:** ConfigMaps, Secrets & Persistent Volumes — [`Notes`](./05-kubernetes-and-cka-prep/class-13-configmap-secrets-volumes.md) | [`Manifests`](./05-kubernetes-and-cka-prep/manifests/)
+- [ ] **Class 14:** Ingress, RBAC, Network Policies & CKA Exam Prep — [`Notes`](./05-kubernetes-and-cka-prep/class-14-ingress-rbac-cka-tips.md)
+
+### Phase 4: Infrastructure as Code (IaC) & Configuration Management
+- [ ] **Class 15:** Terraform Core Concepts, Providers & State Management — [`Notes`](./06-terraform-and-ansible/class-15-terraform-basics-state.md)
+- [ ] **Class 16:** Reusable Terraform Modules & Cloud Provisioning — [`Notes`](./06-terraform-and-ansible/class-16-terraform-modules-aws.md) | [`Code`](./06-terraform-and-ansible/code/)
+- [ ] **Class 17:** Configuration Management with Ansible Playbooks & Roles — [`Notes`](./06-terraform-and-ansible/class-17-ansible-playbooks-roles.md)
+
+### Phase 5: Multi-Cloud, Observability & AIOps
+- [ ] **Class 18:** AWS Core Infrastructure (EC2, VPC, IAM, Security Groups) — [`Notes`](./07-cloud-aws-gcp-azure/class-18-aws-ec2-vpc-iam.md)
+- [ ] **Class 19:** AWS Managed Services (S3, RDS, EKS) — [`Notes`](./07-cloud-aws-gcp-azure/class-19-aws-s3-rds-eks.md)
+- [ ] **Class 20:** Multi-Cloud Essentials (GCP & Azure Overview) — [`Notes`](./07-cloud-aws-gcp-azure/class-20-gcp-azure-essentials.md)
+- [ ] **Class 21:** Observability Stack (Prometheus, Grafana & Loki) — [`Notes`](./08-monitoring-and-aiops/class-21-prometheus-grafana-loki.md)
+- [ ] **Class 22:** AIOps, MLOps & Automated Incident Response — [`Notes`](./08-monitoring-and-aiops/class-22-aiops-incident-response.md)
+
+---
+
+## 🏗️ Capstone Projects
+* **[Project 01: IncidentOps](./09-capstone-projects/project-01-incidentops/)** — Automated incident detection, alerting, and root-cause workflow.
+* **[Project 02: CloudMentor AIOps](./09-capstone-projects/project-02-cloudmentor/)** — AI-assisted cloud infrastructure diagnostics and deployment pipeline.
+
+---
+
+## 🛠️ Core Tech Stack
+* **OS & Scripting:** Linux (Ubuntu/Rocky), Bash, Python
+* **CI/CD & VCS:** Git, GitHub Actions, Jenkins
+* **Containers & Orchestration:** Docker, Docker Compose, Kubernetes, Helm
+* **IaC & Automation:** Terraform, Ansible
+* **Cloud & Observability:** AWS, GCP, Azure, Prometheus, Grafana, Loki
+
+---
+
+## 📌 Repository Structure & Rules
+* Each class note (`class-XX-topic.md`) includes **Key Concepts**, **Command Cheat-Sheets**, **Config Breakdowns**, and **Lab Error Fixes**.
+* Sensitive credentials (`.env`, `*.pem`, `*.tfstate`) are strictly excluded via `.gitignore`.
