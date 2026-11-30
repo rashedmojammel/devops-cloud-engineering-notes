@@ -1,4 +1,6 @@
-# **"You don't need to master Kubernetes or AWS today. You just need to master today's class. Small daily commits compound into unstoppable expertise."**
+<!-- QUOTE-START -->
+# **⚡ "You don't need to master Kubernetes or AWS today. You just need to master today's class. Small daily commits compound into unstoppable expertise."**
+<!-- QUOTE-END -->
 
 ## 🚀 DevOps & Cloud Engineering — Class-Wise Learning Notes & Labs
 
@@ -6,17 +8,26 @@
 > 👨‍💻 **Author:** [Rashedul Alam](https://github.com/rashedmojammel)  
 > 🎯 **Objective:** Documenting class-by-class hands-on labs, Linux/Shell scripts, CI/CD pipelines, Dockerfiles, Kubernetes manifests, Terraform IaC, and AIOps troubleshooting logs.
 
+---
+
 ## 📊 Overall Progress Tracker
 
 <!-- PROGRESS-START -->
-**Overall Completion:** ![Progress](https://geps.dev/progress/0) (`0/22` Classes Completed)
+### 🎯 Bootcamp Completion: `0/22` Classes (`0%`)
+`░░░░░░░░░░░░░░░░░░░░░░` ![Overall Progress](https://geps.dev/progress/0)
 
-* **Phase 1:** Foundations & Networking (`0/5`)
-* **Phase 2:** Git, CI/CD & Containers (`0/5`)
-* **Phase 3:** Kubernetes & CKA (`0/4`)
-* **Phase 4:** Terraform & Ansible (`0/3`)
-* **Phase 5:** Cloud, Monitoring & AIOps (`0/5`)
+| Phase | Module Focus | Progress Bar | Completed | Status |
+| :--- | :--- | :---: | :---: | :---: |
+| **Phase 1** | Foundations, Linux & Networking | ![P1](https://geps.dev/progress/0) | `0 / 5` | 🟡 Pending |
+| **Phase 2** | Git, CI/CD & Docker Containers | ![P2](https://geps.dev/progress/0) | `0 / 5` | 🟡 Pending |
+| **Phase 3** | Kubernetes & CKA Preparation | ![P3](https://geps.dev/progress/0) | `0 / 4` | 🟡 Pending |
+| **Phase 4** | Terraform IaC & Ansible | ![P4](https://geps.dev/progress/0) | `0 / 3` | 🟡 Pending |
+| **Phase 5** | Multi-Cloud, Observability & AIOps | ![P5](https://geps.dev/progress/0) | `0 / 5` | 🟡 Pending |
+
+> 🕒 **Last Updated:** Not started yet
 <!-- PROGRESS-END -->
+
+---
 
 ## 🗂️ Class-Wise Curriculum & Notes Index
 
@@ -55,20 +66,20 @@
 ---
 
 ## 🏗️ Capstone Projects
-* **[Project 01: IncidentOps](./09-capstone-projects/project-01-incidentops/)** — Automated incident detection, alerting, and root-cause workflow.
-* **[Project 02: CloudMentor AIOps](./09-capstone-projects/project-02-cloudmentor/)** — AI-assisted cloud infrastructure diagnostics and deployment pipeline.
+- **[Project 01: IncidentOps](./09-capstone-projects/project-01-incidentops/)** — Automated incident detection, alerting, and root-cause workflow.
+- **[Project 02: CloudMentor AIOps](./09-capstone-projects/project-02-cloudmentor/)** — AI-assisted cloud infrastructure diagnostics and deployment pipeline.
 
 ---
 
 ## 🛠️ Core Tech Stack
-* **OS & Scripting:** Linux (Ubuntu/Rocky), Bash, Python
-* **CI/CD & VCS:** Git, GitHub Actions, Jenkins
-* **Containers & Orchestration:** Docker, Docker Compose, Kubernetes, Helm
-* **IaC & Automation:** Terraform, Ansible
-* **Cloud & Observability:** AWS, GCP, Azure, Prometheus, Grafana, Loki
+- **OS & Scripting:** Linux (Ubuntu/Rocky), Bash, Python
+- **CI/CD & VCS:** Git, GitHub Actions, Jenkins
+- **Containers & Orchestration:** Docker, Docker Compose, Kubernetes, Helm
+- **IaC & Automation:** Terraform, Ansible
+- **Cloud & Observability:** AWS, GCP, Azure, Prometheus, Grafana, Loki
 
 ---
 
 ## 📌 Repository Structure & Rules
-* Each class note (`class-XX-topic.md`) includes **Key Concepts**, **Command Cheat-Sheets**, **Config Breakdowns**, and **Lab Error Fixes**.
-* Sensitive credentials (`.env`, `*.pem`, `*.tfstate`) are strictly excluded via `.gitignore`.
+- Each class note (`class-XX-topic.md`) includes **Key Concepts**, **Command Cheat-Sheets**, **Config Breakdowns**, and **Lab Error Fixes**.
+- Sensitive credentials (`.env`, `*.pem`, `*.tfstate`) are strictly excluded via `.gitignore`.
