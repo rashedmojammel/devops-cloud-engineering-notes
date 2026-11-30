@@ -4,17 +4,17 @@
 > 👨‍💻 **Author:** [Rashedul Alam](https://github.com/rashedmojammel)  
 > 🎯 **Objective:** Documenting class-by-class hands-on labs, Linux/Shell scripts, CI/CD pipelines, Dockerfiles, Kubernetes manifests, Terraform IaC, and AIOps troubleshooting logs.
 
----
-
 ## 📊 Overall Progress Tracker
 
-* **Phase 1:** Linux, Scripting & Networking (`0/5` Classes Completed)
-* **Phase 2:** Git, CI/CD & Containers (`0/5` Classes Completed)
-* **Phase 3:** Kubernetes & CKA Prep (`0/4` Classes Completed)
-* **Phase 4:** Terraform & Ansible IaC (`0/3` Classes Completed)
-* **Phase 5:** Multi-Cloud, Monitoring & AIOps (`0/5` Classes Completed)
+<!-- PROGRESS-START -->
+**Overall Completion:** ![Progress](https://geps.dev/progress/0) (`0/22` Classes Completed)
 
----
+* **Phase 1:** Foundations & Networking (`0/5`)
+* **Phase 2:** Git, CI/CD & Containers (`0/5`)
+* **Phase 3:** Kubernetes & CKA (`0/4`)
+* **Phase 4:** Terraform & Ansible (`0/3`)
+* **Phase 5:** Cloud, Monitoring & AIOps (`0/5`)
+<!-- PROGRESS-END -->
 
 ## 🗂️ Class-Wise Curriculum & Notes Index
 
