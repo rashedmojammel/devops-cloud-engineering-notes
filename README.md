@@ -1,5 +1,7 @@
 # 🚀 DevOps & Cloud Engineering — Class-Wise Learning Notes & Labs
 
+> ⚡ *"You don't need to master Kubernetes or AWS today. You just need to master today's class. Small daily commits compound into unstoppable expertise."*
+
 > 📚 **Program:** Bootcamp: DevOps & Cloud Engineering (bongoDev)  
 > 👨‍💻 **Author:** [Rashedul Alam](https://github.com/rashedmojammel)  
 > 🎯 **Objective:** Documenting class-by-class hands-on labs, Linux/Shell scripts, CI/CD pipelines, Dockerfiles, Kubernetes manifests, Terraform IaC, and AIOps troubleshooting logs.
