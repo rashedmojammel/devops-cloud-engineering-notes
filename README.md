@@ -1,6 +1,6 @@
-# 🚀 DevOps & Cloud Engineering — Class-Wise Learning Notes & Labs
+# **🛡️ "A smooth sea never made a skilled DevOps engineer. When the server crashes, the pipeline fails, and the configs break—that’s where the real learning begins."**
 
-> ⚡ *"You don't need to master Kubernetes or AWS today. You just need to master today's class. Small daily commits compound into unstoppable expertise."*
+## 🚀 DevOps & Cloud Engineering — Class-Wise Learning Notes & Labs
 
 > 📚 **Program:** Bootcamp: DevOps & Cloud Engineering (bongoDev)  
 > 👨‍💻 **Author:** [Rashedul Alam](https://github.com/rashedmojammel)  
