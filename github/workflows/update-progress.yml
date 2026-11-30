@@ -17,10 +17,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Calculate progress & update README
+      - name: Update visual dashboard, checkboxes & motivational quote
         run: |
           python3 - << 'EOF'
           import glob, re, os
+          from datetime import datetime, timezone, timedelta
 
           # ১. ক্লাস ফাইলগুলো খুঁজে বের করা
           files = glob.glob('**/class-*.md', recursive=True)
@@ -34,7 +35,14 @@ jobs:
           done = len(completed_classes)
           pct = int((done / total) * 100) if total > 0 else 0
 
-          # ২. ক্লাস-বাই-ক্লাস ইউনিক মোটিভেশনাল কোট (Class 01 থেকে Class 22)
+          # ASCII ভিজ্যুয়াল বার তৈরি (২২টি ব্লক)
+          ascii_bar = "█" * done + "░" * (total - done)
+
+          # বাংলাদেশ সময় অনুযায়ী আপডেট তারিখ
+          bd_time = datetime.now(timezone(timedelta(hours=6)))
+          last_updated = bd_time.strftime("%d %b, %Y (%I:%M %p BST)")
+
+          # ২. ক্লাস-বাই-ক্লাস ইউনিক মোটিভেশনাল কোট
           class_quotes = {
               0: '⚡ "You don\'t need to master Kubernetes or AWS today. You just need to master today\'s class. Small daily commits compound into unstoppable expertise."',
               1: '🐧 "Class 01 Done! Every great DevOps engineer starts at the Linux terminal. Master the CLI, and you control the server."',
@@ -64,12 +72,28 @@ jobs:
           latest_class = max(completed_classes) if completed_classes else 0
           selected_quote = class_quotes.get(latest_class, class_quotes[0])
 
-          # ৩. ফেজ অনুযায়ী হিসাব
-          p1 = len([c for c in completed_classes if 1 <= c <= 5])
-          p2 = len([c for c in completed_classes if 6 <= c <= 10])
-          p3 = len([c for c in completed_classes if 11 <= c <= 14])
-          p4 = len([c for c in completed_classes if 15 <= c <= 17])
-          p5 = len([c for c in completed_classes if 18 <= c <= 22])
+          # ৩. ফেজ অনুযায়ী হিসাব ও ডাইনামিক স্ট্যাটাস হেল্পার
+          def get_phase_stats(count, total_in_phase):
+              phase_pct = int((count / total_in_phase) * 100)
+              if count == 0:
+                  status = "🟡 Pending"
+              elif count < total_in_phase:
+                  status = "🔵 In Progress"
+              else:
+                  status = "🟢 Completed"
+              return phase_pct, status
+
+          p1_done = len([c for c in completed_classes if 1 <= c <= 5])
+          p2_done = len([c for c in completed_classes if 6 <= c <= 10])
+          p3_done = len([c for c in completed_classes if 11 <= c <= 14])
+          p4_done = len([c for c in completed_classes if 15 <= c <= 17])
+          p5_done = len([c for c in completed_classes if 18 <= c <= 22])
+
+          p1_pct, p1_status = get_phase_stats(p1_done, 5)
+          p2_pct, p2_status = get_phase_stats(p2_done, 5)
+          p3_pct, p3_status = get_phase_stats(p3_done, 4)
+          p4_pct, p4_status = get_phase_stats(p4_done, 3)
+          p5_pct, p5_status = get_phase_stats(p5_done, 5)
 
           with open('README.md', 'r', encoding='utf-8') as f:
               content = f.read()
@@ -83,21 +107,26 @@ jobs:
               flags=re.DOTALL
           )
 
-          # ৫. চেকবক্স অটো-টিক দেওয়া ([ ] -> [x])
+          # ৫. চেকবক্স অটো-টিক দেওয়া ([ ] -> [x])
           for c in completed_classes:
               pattern = rf'- \[ \] (\*\*Class {c:02d}:\*\*)'
               content = re.sub(pattern, rf'- [x] \1', content)
 
-          # ৬. প্রোগ্রেস বার সেকশন আপডেট
+          # ৬. ভিজ্যুয়াল প্রোগ্রেস ড্যাশবোর্ড আপডেট
           new_progress_block = "\n".join([
               "<!-- PROGRESS-START -->",
-              f"**Overall Completion:** ![Progress](https://geps.dev/progress/{pct}) (`{done}/{total}` Classes Completed)",
+              f"### 🎯 Bootcamp Completion: `{done}/{total}` Classes (`{pct}%`)",
+              f"`{ascii_bar}` ![Overall Progress](https://geps.dev/progress/{pct})",
               "",
-              f"- **Phase 1:** Foundations & Networking (`{p1}/5`)",
-              f"- **Phase 2:** Git, CI/CD & Containers (`{p2}/5`)",
-              f"- **Phase 3:** Kubernetes & CKA (`{p3}/4`)",
-              f"- **Phase 4:** Terraform & Ansible (`{p4}/3`)",
-              f"- **Phase 5:** Cloud, Monitoring & AIOps (`{p5}/5`)",
+              "| Phase | Module Focus | Progress Bar | Completed | Status |",
+              "| :--- | :--- | :---: | :---: | :---: |",
+              f"| **Phase 1** | Foundations, Linux & Networking | ![P1](https://geps.dev/progress/{p1_pct}) | `{p1_done} / 5` | {p1_status} |",
+              f"| **Phase 2** | Git, CI/CD & Docker Containers | ![P2](https://geps.dev/progress/{p2_pct}) | `{p2_done} / 5` | {p2_status} |",
+              f"| **Phase 3** | Kubernetes & CKA Preparation | ![P3](https://geps.dev/progress/{p3_pct}) | `{p3_done} / 4` | {p3_status} |",
+              f"| **Phase 4** | Terraform IaC & Ansible | ![P4](https://geps.dev/progress/{p4_pct}) | `{p4_done} / 3` | {p4_status} |",
+              f"| **Phase 5** | Multi-Cloud, Observability & AIOps | ![P5](https://geps.dev/progress/{p5_pct}) | `{p5_done} / 5` | {p5_status} |",
+              "",
+              f"> 🕒 **Last Updated:** {last_updated} (Latest: `Class {latest_class:02d}`)" if latest_class > 0 else "> 🕒 **Last Updated:** Not started yet",
               "<!-- PROGRESS-END -->"
           ])
 
@@ -117,4 +146,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add README.md
-          git diff --quiet && git diff --staged --quiet || (git commit -m "docs: auto-update course progress & quote" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "docs: auto-update visual progress dashboard & quote" && git push)
