@@ -1,5 +1,5 @@
 <!-- QUOTE-START -->
-# ** "You don't need to master Kubernetes or AWS today. You just need to master today's class. Small daily commits compound into unstoppable expertise."**
+# "You don't need to master Kubernetes or AWS today. You just need to master today's class. Small daily commits compound into unstoppable expertise."
 <!-- QUOTE-END -->
 
 <div align="center">
