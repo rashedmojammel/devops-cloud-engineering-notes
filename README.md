@@ -1,10 +1,10 @@
 <!-- QUOTE-START -->
-# **⚡ "You don't need to master Kubernetes or AWS today. You just need to master today's class. Small daily commits compound into unstoppable expertise."**
+# ** "You don't need to master Kubernetes or AWS today. You just need to master today's class. Small daily commits compound into unstoppable expertise."**
 <!-- QUOTE-END -->
 
 <div align="center">
 
-## 🚀 DevOps & Cloud Engineering — Class-Wise Learning Notes & Labs
+## DevOps & Cloud Engineering — Class-Wise Learning Notes & Labs
 
 ![Program](https://img.shields.io/badge/Bootcamp-bongoDev_DevOps_%26_Cloud-0A66C2?style=for-the-badge&logo=linux&logoColor=white)
 ![Author](https://img.shields.io/badge/Author-Rashedul_Alam-181717?style=for-the-badge&logo=github&logoColor=white)
