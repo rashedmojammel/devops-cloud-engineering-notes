@@ -1,4 +1,4 @@
-name: Auto Update Course Progress
+name: Auto Update Course Progress & Quote
 
 on:
   push:
@@ -22,7 +22,7 @@ jobs:
           python3 - << 'EOF'
           import glob, re, os
 
-          # ক্লাস ফাইলগুলো খুঁজে বের করা
+          # ১. ক্লাস ফাইলগুলো খুঁজে বের করা
           files = glob.glob('**/class-*.md', recursive=True)
           completed_classes = set()
           for f in files:
@@ -34,7 +34,37 @@ jobs:
           done = len(completed_classes)
           pct = int((done / total) * 100) if total > 0 else 0
 
-          # ফেজ অনুযায়ী হিসাব
+          # ২. ক্লাস-বাই-ক্লাস ইউনিক মোটিভেশনাল কোট (Class 01 থেকে Class 22)
+          class_quotes = {
+              0: '⚡ "You don\'t need to master Kubernetes or AWS today. You just need to master today\'s class. Small daily commits compound into unstoppable expertise."',
+              1: '🐧 "Class 01 Done! Every great DevOps engineer starts at the Linux terminal. Master the CLI, and you control the server."',
+              2: '🔐 "Class 02 Done! Permissions and processes are the heartbeat of Linux. Keep digging deeper into the OS internals!"',
+              3: '📜 "Class 03 Done! If you have to do a task twice, automate it with Bash. You just took your first step into true automation!"',
+              4: '🌐 "Class 04 Done! Packets don\'t lie—understanding DNS, IP, and subnetting makes you unstoppable in cloud troubleshooting."',
+              5: '🛡️ "Class 05 Done! Security isn\'t an afterthought; SSH hardening and firewalls are your first line of defense."',
+              6: '🌿 "Class 06 Done! Clean Git history, clean engineering mindset. Every branch and commit tells a story of progress."',
+              7: '🔄 "Class 07 Done! Your first CI/CD pipeline is alive—from manual clicks to automated deployments!"',
+              8: '🐳 "Class 08 Done! \'It works on my machine\' is officially dead. Welcome to the world of Docker containers!"',
+              9: '📦 "Class 09 Done! Lean, multi-stage Dockerfiles are an art form. Keep optimizing every layer!"',
+              10: '🧩 "Class 10 Done! Orchestrating multi-container apps with Docker Compose—Phase 2 conquered! Keep the momentum alive."',
+              11: '☸️ "Class 11 Done! Welcome to Kubernetes! It looks complex today, but soon Pods and Control Planes will feel like second nature."',
+              12: '🚀 "Class 12 Done! Scaling deployments and routing traffic with Services—you are now managing cloud-native workloads!"',
+              13: '🗄️ "Class 13 Done! Decoupling configs, secrets, and persistent storage—your K8s apps are getting production-grade!"',
+              14: '🏆 "Class 14 Done! Ingress, RBAC, and CKA prep complete! Phase 3 conquered—you\'re thinking like a cluster admin now."',
+              15: '🏗️ "Class 15 Done! Infrastructure as Code changes everything. Provisioning servers with Terraform feels like magic!"',
+              16: '🧱 "Class 16 Done! Reusable Terraform modules—write once, deploy infrastructure anywhere with confidence."',
+              17: '⚙️ "Class 17 Done! Ansible playbooks mastered! Configuring dozens of servers at once—Phase 4 officially crushed!"',
+              18: '☁️ "Class 18 Done! Welcome to AWS! VPCs, EC2, and IAM are the backbone of modern cloud architecture."',
+              19: '💾 "Class 19 Done! Managed cloud services (S3, RDS, EKS) unlocked—building scalable systems at cloud speed!"',
+              20: '🌍 "Class 20 Done! Multi-cloud fluency across AWS, GCP, and Azure—no vendor lock-in can hold you back now!"',
+              21: '📊 "Class 21 Done! You can\'t fix what you can\'t see. Prometheus, Grafana & Loki give you X-ray vision into production!"',
+              22: '🤖 "Class 22 Done! AIOps & Incident Response mastered—you didn\'t just finish the bootcamp, you built an engineering mindset!"'
+          }
+
+          latest_class = max(completed_classes) if completed_classes else 0
+          selected_quote = class_quotes.get(latest_class, class_quotes[0])
+
+          # ৩. ফেজ অনুযায়ী হিসাব
           p1 = len([c for c in completed_classes if 1 <= c <= 5])
           p2 = len([c for c in completed_classes if 6 <= c <= 10])
           p3 = len([c for c in completed_classes if 11 <= c <= 14])
@@ -44,28 +74,36 @@ jobs:
           with open('README.md', 'r', encoding='utf-8') as f:
               content = f.read()
 
-          # চেকবক্স অটো-টিক দেওয়া ([ ] -> [x])
+          # ৪. H1 মোটিভেশনাল কোট আপডেট
+          new_quote_block = f"<!-- QUOTE-START -->\n# **{selected_quote}**\n<!-- QUOTE-END -->"
+          content = re.sub(
+              r'<!-- QUOTE-START -->.*?<!-- QUOTE-END -->',
+              new_quote_block,
+              content,
+              flags=re.DOTALL
+          )
+
+          # ৫. চেকবক্স অটো-টিক দেওয়া ([ ] -> [x])
           for c in completed_classes:
               pattern = rf'- \[ \] (\*\*Class {c:02d}:\*\*)'
               content = re.sub(pattern, rf'- [x] \1', content)
 
-          # প্রোগ্রেস বার সেকশন আপডেট
-          new_block = f"""<!-- PROGRESS-START -->
-          **Overall Completion:** ![Progress](https://geps.dev/progress/{pct}) (`{done}/{total}` Classes Completed)
-
-          * **Phase 1:** Foundations & Networking (`{p1}/5`)
-          * **Phase 2:** Git, CI/CD & Containers (`{p2}/5`)
-          * **Phase 3:** Kubernetes & CKA (`{p3}/4`)
-          * **Phase 4:** Terraform & Ansible (`{p4}/3`)
-          * **Phase 5:** Cloud, Monitoring & AIOps (`{p5}/5`)
-          <!-- PROGRESS-END -->"""
-
-          # ইন্ডেন্টেশন ঠিক করা
-          new_block = "\n".join(line.strip() for line in new_block.splitlines())
+          # ৬. প্রোগ্রেস বার সেকশন আপডেট
+          new_progress_block = "\n".join([
+              "<!-- PROGRESS-START -->",
+              f"**Overall Completion:** ![Progress](https://geps.dev/progress/{pct}) (`{done}/{total}` Classes Completed)",
+              "",
+              f"- **Phase 1:** Foundations & Networking (`{p1}/5`)",
+              f"- **Phase 2:** Git, CI/CD & Containers (`{p2}/5`)",
+              f"- **Phase 3:** Kubernetes & CKA (`{p3}/4`)",
+              f"- **Phase 4:** Terraform & Ansible (`{p4}/3`)",
+              f"- **Phase 5:** Cloud, Monitoring & AIOps (`{p5}/5`)",
+              "<!-- PROGRESS-END -->"
+          ])
 
           content = re.sub(
               r'<!-- PROGRESS-START -->.*?<!-- PROGRESS-END -->',
-              new_block,
+              new_progress_block,
               content,
               flags=re.DOTALL
           )
@@ -79,4 +117,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add README.md
-          git diff --quiet && git diff --staged --quiet || (git commit -m "docs: auto-update course progress bar" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "docs: auto-update course progress & quote" && git push)
